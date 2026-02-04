@@ -108,6 +108,7 @@ check_min_version("0.24.0")
 logger = get_logger(__name__, log_level="INFO")
 
 def set_seed(seed):
+    seed = int(seed)  # Convert to int for numpy compatibility
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -290,6 +291,11 @@ def main(
     inferapi = Inference_API()
     remove_api = rm_bg_api()
     def gen4views(image, width, height, seed, timestep, remove_bg):
+        # Convert numeric parameters to int for numpy/torch compatibility
+        width = int(width)
+        height = int(height)
+        seed = int(seed)
+        timestep = int(timestep)
         if remove_bg:
             image = remove_api.remove_background(
                 imgs=[np.array(image)],

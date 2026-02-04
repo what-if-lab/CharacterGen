@@ -1,4 +1,4 @@
-pretrained_model_path: "stabilityai/stable-diffusion-2-1"
+pretrained_model_path: "sd2-community/stable-diffusion-2-1"
 image_encoder_path: "./models/image_encoder"
 ckpt_dir: "./models/checkpoint"
 
@@ -11,6 +11,7 @@ use_pose_guider: True
 use_noise: False
 use_shifted_noise: False
 unet_condition_type: image
+local_crossattn: true
 
 unet_from_pretrained_kwargs:
   camera_embedding_type: 'e_de_da_sincos'
